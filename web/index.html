@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text-to-SQL Studio</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame titlebar">
+      <h1>Text-to-SQL Studio</h1>
+      <span class="mode"><span aria-hidden="true"></span>Read-only SQLite</span>
+    </div>
+  </header>
+  <main class="frame workspace">
+    <div class="query-area">
+      <section class="card">
+        <form id="query-form">
+          <label for="question">Ask your database</label>
+          <textarea id="question" name="question" rows="4" maxlength="2000" required
+            placeholder="What would you like to find out?"></textarea>
+          <div id="examples" class="examples" aria-label="Example questions" hidden></div>
+          <div class="actions">
+            <button id="submit" type="submit">Run query</button>
+            <span id="status" role="status"></span>
+          </div>
+        </form>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+      <section id="sql-panel" class="card results" aria-labelledby="sql-heading" hidden>
+        <h2 id="sql-heading">Generated SQL</h2>
+        <pre><code id="sql"></code></pre>
+        <p id="explanation" class="explanation"></p>
+      </section>
+      <section id="result-panel" class="card results" aria-labelledby="result-heading" hidden>
+        <div class="section-heading">
+          <h2 id="result-heading">Query results</h2>
+          <span id="row-count"></span>
+        </div>
+        <div class="table-scroll" tabindex="0" aria-label="Query results table">
+          <table id="results"></table>
+        </div>
+      </section>
+    </div>
+    <aside class="card schema" aria-labelledby="schema-heading">
+      <h2 id="schema-heading">Database schema</h2>
+      <p id="database">Loading schema…</p>
+      <div id="tables"></div>
+      <p id="model" class="model"></p>
+    </aside>
+  </main>
+</body>
+</html>
